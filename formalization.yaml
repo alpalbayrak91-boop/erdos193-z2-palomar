@@ -1,0 +1,132 @@
+version: "v0.4"
+
+project:
+  name: "Erdos Problem 193 (Z^2 Case): Collinear Triples in Infinite Lattice Walks"
+  description: >-
+    Standalone Lean 4 / Mathlib formalization of `Erdos193.erdos_193_z2`
+    from `FormalConjectures/ErdosProblems/193.lean` in `google-deepmind/formal-conjectures`:
+    every infinite S-walk in Z^2 with a finite step set S contains three distinct
+    collinear points over Q (Gerver and Ramsey, 1979).
+  authors:
+    - "Alp Albayrak"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Alp Albayrak"
+
+classification:
+  arxiv: ["math.CO"]
+  msc2020: ["05D10", "11B25", "52C10"]
+
+sources:
+  - title: "On certain sequences of lattice points"
+    authors:
+      - "Joseph L. Gerver"
+      - "L. Thomas Ramsey"
+    id: "https://msp.org/pjm/1979/83-2/pjm-v83-n2-p08-s.pdf"
+    type: "paper"
+    location: "Pacific Journal of Mathematics 83(2) (1979), 357-363, Theorem 1"
+    relationship: "formalizes"
+    license: "unknown"
+    author_endorsement: "n/a"
+    note: >-
+      Primary reference cited in FormalConjectures/ErdosProblems/193.lean showing
+      that any infinite S-walk in Z^2 with finite step set S contains arbitrarily
+      many (in particular three) collinear points.
+  - title: "Erdos Problem #193"
+    authors:
+      - "Thomas Bloom"
+    id: "https://www.erdosproblems.com/193"
+    type: "other"
+    relationship: "background"
+    license: "unknown"
+    author_endorsement: "n/a"
+    note: >-
+      Problem page tracking Erdos Problem 193 and its Z^2 and Z^3 resolutions.
+
+related_formalizations:
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/3a6d637d1d551399392447a5e6d90b151d3febcc/FormalConjectures/ErdosProblems/193.lean"
+    relationship: "builds-on"
+    note: >-
+      Verbatim source (Apache-2.0) of `IsSWalk`, `HasCollinearTriple`, and the
+      target statement `Erdos193.erdos_193_z2` (which has a `sorry` body upstream).
+
+status:
+  scope: >-
+    Proved: `Erdos193.erdos_193_z2`, stating that for every finite `S : Set (Fin 2 -> Z)`
+    and every `S`-walk `a : N -> Fin 2 -> Z` with `(range a).Infinite`, the image in `Q^2`
+    contains three distinct collinear points (`HasCollinearTriple Q`).
+    Not formalized here: the Z^3 counterexample `Erdos193.erdos_193`, which already has a
+    linked formal proof upstream.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+    - "propext"
+    - "Classical.choice"
+    - "Quot.sound"
+  main_results:
+    - declaration: "Erdos193.erdos_193_z2"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["Gemini (Google)"]
+      framework: "AlpLab Cloud Agent Hub"
+      tool_setup: >-
+        AI agent wrote the Lean 4 proof against Mathlib using the Lean module
+        system on Lean v4.37.0-rc1 with narrow Mathlib imports, and verified
+        Solution against Challenge with `lake comparator` across Lean's default
+        kernel, NanoDa and con-ron. No human edited the Lean source.
+      cost:
+        wall_time: "not tracked"
+        spend_usd: "0 USD (subscription-based usage)"
+        hardware: "one cloud virtual machine, used for compilation"
+      prompting_notes: >-
+        The human maintainer asked the agents to formalize statements tagged
+        `research solved` in google-deepmind/formal-conjectures with exact
+        upstream statement fidelity.
+  spend_usd: "0 USD (subscription-based usage)"
+  notes: >-
+    Produced by an AI agent and mechanically checked by Lean, NanoDa and con-ron.
+    The human maintainer directed the work and is responsible for this
+    repository, but has not reviewed the Lean proof line by line.
+
+fidelity:
+  divergences: >-
+    `Defs.lean` reproduces `IsSWalk` and `HasCollinearTriple` verbatim from
+    `FormalConjectures/ErdosProblems/193.lean` at commit
+    `3a6d637d1d551399392447a5e6d90b151d3febcc`, and both `Challenge.lean` and
+    `Solution.lean` `public import Defs` so the Comparator checks identical
+    definition constants while matching `Erdos193.erdos_193_z2` verbatim.
+    Narrow Mathlib imports (`Mathlib.Analysis.Convex.Between`,
+    `Mathlib.LinearAlgebra.AffineSpace.FiniteDimensional`,
+    `Mathlib.Data.Rat.Defs`, `Mathlib.Data.Set.Finite.Basic`) replace
+    `FormalConjecturesUtil`.
+
+review:
+  status: "self-assessed"
+  reviewers:
+    - "none"
+  notes: >-
+    Statements compared with the upstream file by exact match. `lake comparator`
+    from Lean v4.37.0-rc1 accepted Solution against Challenge with Lean's
+    default kernel, NanoDa and con-ron (14176 declarations verified), permitting
+    only propext, Classical.choice and Quot.sound. No human line-by-line proof
+    review has been performed.
+
+alignment:
+  namespaces:
+    - "Erdos193"
+  statements:
+    - source: "Gerver and Ramsey (1979), Theorem 1 (Z^2, K = 3), as stated in FormalConjectures/ErdosProblems/193.lean"
+      lean: "Erdos193.erdos_193_z2"
+      module: "Solution"
+      status: "proved"
+      note: "Definitions (`IsSWalk`, `HasCollinearTriple`) and statement identical to formal-conjectures."
+
+acknowledgements: >-
+  Mathlib; Joseph L. Gerver and L. Thomas Ramsey; google-deepmind/formal-conjectures
+  for the target statement and definitions.
